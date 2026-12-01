@@ -1,12 +1,18 @@
-# Om Mobile: build steps (all free)
-1. Google Sheet: create a new Sheet in your father's Google account > Extensions > Apps Script > paste Code.gs > Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > copy the Web app URL. Keep this URL private.
-2. Paste that URL into `sheetUrl` at the top of lib/main.dart.
-3. Install Flutter (flutter.dev). Then:
-   flutter create om_mobile
-   cd om_mobile
-   flutter pub add http image_picker shared_preferences url_launcher
-   (replace om_mobile/lib/main.dart with this lib/main.dart)
-4. android/app/src/main/AndroidManifest.xml: set android:label="Om Mobile" and, inside <manifest>, add:
-   <queries><intent><action android:name="android.intent.action.DIAL"/><data android:scheme="tel"/></intent></queries>
-5. Build: flutter build apk --release
-   APK: build/app/outputs/flutter-apk/app-release.apk (copy to the phone and install)
+# Om Mobile — Android APK build package
+
+This package contains the Flutter app source plus a GitHub Actions workflow that builds a release APK.
+
+## Build APK using GitHub Actions
+1. Create a GitHub repository and upload all files/folders from this package.
+2. Open the repository's **Actions** tab.
+3. Select **Build Om Mobile APK** and click **Run workflow** (or push to `main`).
+4. When the workflow succeeds, open the run and download the `om-mobile-release-apk` artifact. It contains `app-release.apk`.
+
+## Google Sheets sync setup (optional)
+The app currently has `PASTE_APPS_SCRIPT_URL_HERE` in `lib/main.dart`. To enable cloud sync:
+1. Create a Google Sheet in the account that should own the data.
+2. Open **Extensions → Apps Script**, paste `Code.gs`, and save.
+3. Deploy as a **Web app**, execute as the sheet owner, and grant the access required for your use.
+4. Copy the deployment URL into `sheetUrl` in `lib/main.dart` before building.
+
+Without this URL, the app can still use its local on-device storage, but Google Sheets sync will not work. Keep the deployment URL private and review the access setting carefully because the script stores buyer details and phone IMEIs.
